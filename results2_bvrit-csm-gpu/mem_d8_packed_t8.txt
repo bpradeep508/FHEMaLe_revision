@@ -1,0 +1,6 @@
+[params] model=svm layout=packed multDepth=8 ringDim=32768 towers=9 log2Q=461 batchSize=16 features=11 rows=1
+[memory] fresh ciphertext = 4.5 MiB; VmRSS after keygen = 143.812 MiB; peak so far = 150.898 MiB
+[accuracy] 1 / 1 = 1
+[timing] keygen (context + keys) = 0.504146 s; per prediction over 1 timed rows: encrypt median 19.3864 ms, evaluate median 322.178 ms (IQR 322.178-322.178), decrypt median 8.17247 ms, total median 349.737 ms (IQR 349.737-349.737)
+[memory] peak RSS of the run = 185.555 MiB
+Elapsed time: 0.349737 seconds

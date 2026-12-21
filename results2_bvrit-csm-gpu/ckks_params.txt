@@ -1,0 +1,16 @@
+OpenFHE 1.0.4
+== first submission (svm/lr/knn ckks-main, depth 50, one value per ciphertext)
+  multDepth 50, batchSize 1, ring dimension N = 131072, towers 51, log2 Q = 2561
+  first modulus 60 bit, scaling modulus 50 bit, scaling technique FLEXIBLEAUTO
+  key switching HYBRID, dnum (number of digits) 3, towers per digit 17, P towers 15, log2 P = 900
+  secret key distribution UNIFORM_TERNARY, error std. deviation 3.19, security level HEStd_128_classic, bootstrapping: not enabled
+== revised SVM (depth 8, packed)
+  multDepth 8, batchSize 16, ring dimension N = 32768, towers 9, log2 Q = 461
+  first modulus 60 bit, scaling modulus 51 bit, scaling technique FLEXIBLEAUTO
+  key switching HYBRID, dnum (number of digits) 3, towers per digit 3, P towers 3, log2 P = 180
+  secret key distribution UNIFORM_TERNARY, error std. deviation 3.19, security level HEStd_128_classic, bootstrapping: not enabled
+== revised LR (depth 7, packed)
+  multDepth 7, batchSize 16, ring dimension N = 32768, towers 8, log2 Q = 411
+  first modulus 60 bit, scaling modulus 51 bit, scaling technique FLEXIBLEAUTO
+  key switching HYBRID, dnum (number of digits) 3, towers per digit 3, P towers 3, log2 P = 180
+  secret key distribution UNIFORM_TERNARY, error std. deviation 3.19, security level HEStd_128_classic, bootstrapping: not enabled

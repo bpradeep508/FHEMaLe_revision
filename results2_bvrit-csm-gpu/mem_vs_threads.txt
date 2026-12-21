@@ -1,0 +1,4 @@
+threads 1: d50 unpacked [memory] peak RSS of the run = 5112.79 MiB; d8 packed [memory] peak RSS of the run = 182.25 MiB
+threads 4: d50 unpacked [memory] peak RSS of the run = 7350.88 MiB; d8 packed [memory] peak RSS of the run = 184.117 MiB
+threads 8: d50 unpacked [memory] peak RSS of the run = 10086.1 MiB; d8 packed [memory] peak RSS of the run = 185.555 MiB
+threads 20: d50 unpacked [memory] peak RSS of the run = 11595 MiB; d8 packed [memory] peak RSS of the run = 186.652 MiB

@@ -1,0 +1,4 @@
+OpenFHE 1.0.4, STD128, GINX
+LWE: n = 512, q = 1024, N = 1024, Q = 134215681, q_KS = 16384, B_ks = 128, error std (LWE) = 3.19, error std (key switching) = 3.19
+RGSW: N = 1024, Q = 134215681, B_g = 128, digits = 4, B_r = 32, error std = 3.19
+secret keys: uniform ternary

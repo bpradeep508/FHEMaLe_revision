@@ -1,0 +1,37 @@
+Train samples: 4
+Test samples: 1
+
+Original dataset:
+{75}, {0}, {582}, {0}, {20}, {1}, {265000}, {1.9}, {130}, {1}, {0}, {4}, {1}, 
+{49}, {1}, {80}, {0}, {30}, {1}, {427000}, {1}, {138}, {0}, {0}, {12}, {0}, 
+{82}, {1}, {379}, {0}, {50}, {0}, {47000}, {1.3}, {136}, {1}, {0}, {13}, {1}, 
+{65}, {1}, {52}, {0}, {25}, {1}, {276000}, {1.3}, {137}, {0}, {0}, {16}, {0}, 
+{87}, {1}, {149}, {0}, {38}, {0}, {262000}, {0.9}, {140}, {1}, {0}, {14}, {1}, 
+
+Scaled dataset:
+{0.197053}, {0}, {0.288}, {0}, {0}, {0.288}, {0.165221}, {0.288}, {0}, {0.288}, {0}, {0}, {1}, 
+{0}, {0.288}, {0.0152151}, {0}, {0.096}, {0.288}, {0.288}, {0.0288}, {0.2304}, {0}, {0}, {0.192}, {0}, 
+{0.250105}, {0.288}, {0.177691}, {0}, {0.288}, {0}, {0}, {0.1152}, {0.1728}, {0.288}, {0}, {0.216}, {1}, 
+{0.121263}, {0.288}, {0}, {0}, {0.048}, {0.288}, {0.173558}, {0.1152}, {0.2016}, {0}, {0}, {0.288}, {0}, 
+{0.288}, {0.288}, {0.0527094}, {0}, {0.1728}, {0}, {0.162947}, {0}, {0.288}, {0.288}, {0}, {0.24}, {1}, 
+
+Encrypting dataset...
+Time taken in encryption process: 29.9514 seconds
+[memory] fresh ciphertext = 102 MiB; ciphertexts stored = 65; VmRSS after keygen+encryption = 8020.61 MiB
+
+Computing distances...
+Time taken in computing distances: 35.0504 seconds
+
+Computing comparisons...
+Time taken in computing comparisons: 125.843 seconds
+
+Ordering values...
+Time taken ordering: 23.8618 seconds
+
+Sum of labels: (1,  ... ); Estimated precision: 39 bits
+
+Predicted label: 0
+
+Total time taken in classifying: 185.292 seconds
+[memory] peak RSS during classification = 14380.3 MiB; n_tmp = (peak - RSS before) / ciphertext = (14380.3 - 8020.61) / 102 = 62.3496
+________________________________
