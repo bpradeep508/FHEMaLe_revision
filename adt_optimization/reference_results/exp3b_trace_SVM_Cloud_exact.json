@@ -1,0 +1,25 @@
+[
+ {
+  "scheme": "CKKS",
+  "impl": "OpenFHE",
+  "theta": "depth50-unpacked (submitted)",
+  "nodes": 1,
+  "platform": "Cloud",
+  "status": "rejected",
+  "reason": "operator: sign: composite polynomial f3"
+ },
+ {
+  "scheme": "TFHE",
+  "impl": "OpenFHE-C++",
+  "theta": "STD128/GINX",
+  "nodes": 1,
+  "platform": "Cloud",
+  "status": "feasible",
+  "mem_MB": 449.7,
+  "acc": 0.9364,
+  "acc_flag": null,
+  "pred_min": 15.77,
+  "measured_min": 15.77,
+  "measured_role": "lookup (cloud: measured value used directly, not a prediction)"
+ }
+]

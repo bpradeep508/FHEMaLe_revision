@@ -1,0 +1,689 @@
+{
+ "latency_model_validation": {
+  "KNN/NuFHE": {
+   "a_serial_min": -0.669,
+   "b_parallel_min": 664.477,
+   "calibration_points": {
+    "1": 663.6,
+    "2": 332.4,
+    "3": 220.2
+   },
+   "calibration_cost_min": 1216.2,
+   "held_out": {
+    "8": {
+     "measured": 114,
+     "predicted": 82.39,
+     "APE_pct": 27.7
+    }
+   }
+  },
+  "KNN/OpenFHE-Py": {
+   "a_serial_min": -0.231,
+   "b_parallel_min": 438.923,
+   "calibration_points": {
+    "1": 438.6,
+    "2": 219.6,
+    "3": 145.8
+   },
+   "calibration_cost_min": 804.0,
+   "held_out": {
+    "8": {
+     "measured": 74,
+     "predicted": 54.63,
+     "APE_pct": 26.2
+    }
+   }
+  },
+  "KNN/OpenFHE-C++": {
+   "a_serial_min": 9.877,
+   "b_parallel_min": 200.492,
+   "calibration_points": {
+    "1": 208.2,
+    "2": 118.8,
+    "3": 70.2
+   },
+   "calibration_cost_min": 397.2,
+   "held_out": {
+    "8": {
+     "measured": 37.06,
+     "predicted": 34.94,
+     "APE_pct": 5.7
+    }
+   }
+  },
+  "KNN/OpenFHE-C++-KMax": {
+   "a_serial_min": 6.508,
+   "b_parallel_min": 134.769,
+   "calibration_points": {
+    "1": 139.8,
+    "2": 79.8,
+    "3": 47
+   },
+   "calibration_cost_min": 266.6,
+   "held_out": {
+    "8": {
+     "measured": 24.06,
+     "predicted": 23.35,
+     "APE_pct": 2.9
+    }
+   }
+  },
+  "SVM/NuFHE": {
+   "a_serial_min": -22.062,
+   "b_parallel_min": 449.446,
+   "calibration_points": {
+    "1": 430.8,
+    "2": 189.0,
+    "3": 138.0
+   },
+   "calibration_cost_min": 757.8,
+   "held_out": {
+    "11": {
+     "measured": 34,
+     "predicted": 18.8,
+     "APE_pct": 44.7
+    }
+   }
+  },
+  "SVM/OpenFHE-Py": {
+   "a_serial_min": -14.862,
+   "b_parallel_min": 294.646,
+   "calibration_points": {
+    "1": 282.0,
+    "2": 123.6,
+    "3": 90.0
+   },
+   "calibration_cost_min": 495.6,
+   "held_out": {
+    "11": {
+     "measured": 18,
+     "predicted": 11.92,
+     "APE_pct": 33.8
+    }
+   }
+  },
+  "SVM/OpenFHE-C++": {
+   "a_serial_min": 1.781,
+   "b_parallel_min": 33.445,
+   "calibration_points": {
+    "1": 35.1,
+    "2": 19.01,
+    "3": 12.55
+   },
+   "calibration_cost_min": 66.7,
+   "held_out": {
+    "11": {
+     "measured": 4.15,
+     "predicted": 4.82,
+     "APE_pct": 16.2
+    }
+   }
+  },
+  "LR/NuFHE": {
+   "a_serial_min": -38.838,
+   "b_parallel_min": 661.154,
+   "calibration_points": {
+    "1": 624.6,
+    "2": 282.6,
+    "3": 188.4
+   },
+   "calibration_cost_min": 1095.6,
+   "held_out": {
+    "11": {
+     "measured": 56,
+     "predicted": 21.27,
+     "APE_pct": 62.0
+    }
+   }
+  },
+  "LR/OpenFHE-Py": {
+   "a_serial_min": -20.792,
+   "b_parallel_min": 342.969,
+   "calibration_points": {
+    "1": 323.4,
+    "2": 145.8,
+    "3": 97.2
+   },
+   "calibration_cost_min": 566.4,
+   "held_out": {
+    "11": {
+     "measured": 28.23,
+     "predicted": 10.39,
+     "APE_pct": 63.2
+    }
+   }
+  },
+  "LR/OpenFHE-C++": {
+   "a_serial_min": 5.795,
+   "b_parallel_min": 41.658,
+   "calibration_points": {
+    "1": 47.41,
+    "2": 26.8,
+    "3": 19.55
+   },
+   "calibration_cost_min": 93.8,
+   "held_out": {
+    "11": {
+     "measured": 7.82,
+     "predicted": 9.58,
+     "APE_pct": 22.5
+    }
+   }
+  }
+ },
+ "cases": {
+  "SVM_Edge": {
+   "inputs": {
+    "workload": "SVM",
+    "platform": "Edge",
+    "mem_budget_MB": 8192,
+    "A_min": 0.9,
+    "rows": 1
+   },
+   "operators": [
+    {
+     "op": "dot",
+     "CKKS": "native (ct x pt + EvalSum)",
+     "TFHE": "native (gate-level adder/multiplier)"
+    },
+    {
+     "op": "sign",
+     "CKKS": "approx (composite polynomial f3)",
+     "TFHE": "native (MSB of DF)"
+    }
+   ],
+   "candidates": 77,
+   "feasible": 33,
+   "rejected_by": {
+    "latency": 22,
+    "dominated parameter set (larger depth than needed)": 22
+   },
+   "chosen": {
+    "scheme": "TFHE",
+    "impl": "OpenFHE-C++",
+    "theta": "STD128/GINX",
+    "nodes": 11,
+    "platform": "Edge",
+    "status": "feasible",
+    "mem_MB": 449.1,
+    "acc": 0.9364,
+    "acc_flag": null,
+    "pred_min": 4.82,
+    "measured_min": 4.15,
+    "measured_role": "validation"
+   },
+   "baselines": {
+    "fixed_library_1node_NuFHE_min": 430.8,
+    "best_library_1node_min": 35.1,
+    "manual_submitted": {
+     "impl": "OpenFHE-C++",
+     "nodes": 11,
+     "measured_min": 4.15
+    },
+    "rule_based_fig1": "TFHE, distributed (implementation and n not determined)",
+    "oracle_over_measured": {
+     "impl": "OpenFHE-C++",
+     "nodes": 11,
+     "measured_min": 4.15
+    }
+   },
+   "solver_runtime_ms": 0.085
+  },
+  "KNN_Edge": {
+   "inputs": {
+    "workload": "KNN",
+    "platform": "Edge",
+    "mem_budget_MB": 8192,
+    "A_min": 0.9,
+    "rows": 1
+   },
+   "operators": [
+    {
+     "op": "distance",
+     "CKKS": "native (sub, square, EvalSum)",
+     "TFHE": "native (gate-level)"
+    },
+    {
+     "op": "top-k",
+     "CKKS": "approx (polynomial comparisons (third-party knn_ckks))",
+     "TFHE": "native (bubble sort or K-Max)"
+    },
+    {
+     "op": "vote",
+     "CKKS": "approx (polynomial comparison)",
+     "TFHE": "native (adder + MSB)"
+    }
+   ],
+   "candidates": 55,
+   "feasible": 44,
+   "rejected_by": {
+    "latency": 11
+   },
+   "chosen": {
+    "scheme": "TFHE",
+    "impl": "OpenFHE-C++-KMax",
+    "theta": "STD128/GINX",
+    "nodes": 11,
+    "platform": "Edge",
+    "status": "feasible",
+    "mem_MB": 449.1,
+    "acc": null,
+    "acc_flag": "accuracy unverified (not measured on WDBC for this scheme)",
+    "pred_min": 18.76,
+    "measured_min": null,
+    "measured_role": null
+   },
+   "baselines": {
+    "fixed_library_1node_NuFHE_min": 663.6,
+    "best_library_1node_min": 139.8,
+    "manual_submitted": {
+     "impl": "OpenFHE-C++-KMax",
+     "nodes": 8,
+     "measured_min": 24.06
+    },
+    "rule_based_fig1": "TFHE, distributed (implementation and n not determined)",
+    "oracle_over_measured": {
+     "impl": "OpenFHE-C++-KMax",
+     "nodes": 8,
+     "measured_min": 24.06
+    }
+   },
+   "solver_runtime_ms": 0.078
+  },
+  "LR_Edge": {
+   "inputs": {
+    "workload": "LR",
+    "platform": "Edge",
+    "mem_budget_MB": 8192,
+    "A_min": 0.9,
+    "rows": 1
+   },
+   "operators": [
+    {
+     "op": "dot",
+     "CKKS": "native (ct x pt + EvalSum)",
+     "TFHE": "native (gate-level adder/multiplier)"
+    },
+    {
+     "op": "sigmoid",
+     "CKKS": "approx (Chebyshev deg 13 (EvalLogistic))",
+     "TFHE": "approx (Alg. 1 power-of-two division, labels exact)"
+    },
+    {
+     "op": "threshold",
+     "CKKS": "approx (client-side or sign polynomial)",
+     "TFHE": "native (MSB)"
+    }
+   ],
+   "candidates": 77,
+   "feasible": 33,
+   "rejected_by": {
+    "latency": 22,
+    "dominated parameter set (larger depth than needed)": 22
+   },
+   "chosen": {
+    "scheme": "TFHE",
+    "impl": "OpenFHE-C++",
+    "theta": "STD128/GINX",
+    "nodes": 11,
+    "platform": "Edge",
+    "status": "feasible",
+    "mem_MB": 449.1,
+    "acc": 0.9403,
+    "acc_flag": null,
+    "pred_min": 9.58,
+    "measured_min": 7.82,
+    "measured_role": "validation"
+   },
+   "baselines": {
+    "fixed_library_1node_NuFHE_min": 624.6,
+    "best_library_1node_min": 47.41,
+    "manual_submitted": {
+     "impl": "OpenFHE-C++",
+     "nodes": 11,
+     "measured_min": 7.82
+    },
+    "rule_based_fig1": "TFHE, distributed (implementation and n not determined)",
+    "oracle_over_measured": {
+     "impl": "OpenFHE-C++",
+     "nodes": 11,
+     "measured_min": 7.82
+    }
+   },
+   "solver_runtime_ms": 0.085
+  },
+  "SVM_Cloud": {
+   "inputs": {
+    "workload": "SVM",
+    "platform": "Cloud",
+    "mem_budget_MB": 8192,
+    "A_min": 0.9,
+    "rows": 1
+   },
+   "operators": [
+    {
+     "op": "dot",
+     "CKKS": "native (ct x pt + EvalSum)",
+     "TFHE": "native (gate-level adder/multiplier)"
+    },
+    {
+     "op": "sign",
+     "CKKS": "approx (composite polynomial f3)",
+     "TFHE": "native (MSB of DF)"
+    }
+   ],
+   "candidates": 2,
+   "feasible": 2,
+   "rejected_by": {},
+   "chosen": {
+    "scheme": "CKKS",
+    "impl": "OpenFHE",
+    "theta": "depth50-unpacked (submitted)",
+    "nodes": 1,
+    "platform": "Cloud",
+    "status": "feasible",
+    "mem_MB": 1122.0,
+    "acc": null,
+    "acc_flag": "accuracy unverified (not measured on WDBC for this scheme)",
+    "pred_min": 0.3,
+    "measured_min": 0.3,
+    "measured_role": "lookup (cloud: measured value used directly, not a prediction)"
+   },
+   "baselines": {
+    "all_CKKS_min": 0.3,
+    "all_TFHE_min": 15.77,
+    "rule_based_fig1": "CKKS if all operators CKKS-feasible, else TFHE",
+    "measured": {
+     "CKKS/OpenFHE": 0.3,
+     "TFHE/OpenFHE-C++": 15.77
+    }
+   },
+   "solver_runtime_ms": 0.007
+  },
+  "KNN_Cloud": {
+   "inputs": {
+    "workload": "KNN",
+    "platform": "Cloud",
+    "mem_budget_MB": 8192,
+    "A_min": 0.9,
+    "rows": 1
+   },
+   "operators": [
+    {
+     "op": "distance",
+     "CKKS": "native (sub, square, EvalSum)",
+     "TFHE": "native (gate-level)"
+    },
+    {
+     "op": "top-k",
+     "CKKS": "approx (polynomial comparisons (third-party knn_ckks))",
+     "TFHE": "native (bubble sort or K-Max)"
+    },
+    {
+     "op": "vote",
+     "CKKS": "approx (polynomial comparison)",
+     "TFHE": "native (adder + MSB)"
+    }
+   ],
+   "candidates": 3,
+   "feasible": 3,
+   "rejected_by": {},
+   "chosen": {
+    "scheme": "TFHE",
+    "impl": "OpenFHE-C++-KMax",
+    "theta": "STD128/GINX",
+    "nodes": 1,
+    "platform": "Cloud",
+    "status": "feasible",
+    "mem_MB": 449.7,
+    "acc": null,
+    "acc_flag": "accuracy unverified (not measured on WDBC for this scheme)",
+    "pred_min": 42.0,
+    "measured_min": 42.0,
+    "measured_role": "lookup (cloud: measured value used directly, not a prediction)"
+   },
+   "baselines": {
+    "all_CKKS_min": 119.7,
+    "all_TFHE_min": 42.0,
+    "rule_based_fig1": "CKKS if all operators CKKS-feasible, else TFHE",
+    "measured": {
+     "CKKS/OpenFHE": 119.7,
+     "TFHE/OpenFHE-C++": 62.8,
+     "TFHE/OpenFHE-C++-KMax": 42.0
+    }
+   },
+   "solver_runtime_ms": 0.007
+  },
+  "SVM_Edge_Lmax10_minNodes": {
+   "inputs": {
+    "workload": "SVM",
+    "platform": "Edge",
+    "mem_budget_MB": 8192,
+    "A_min": 0.9,
+    "rows": 1,
+    "l_max": 10,
+    "objective": "min_nodes"
+   },
+   "operators": [
+    {
+     "op": "dot",
+     "CKKS": "native (ct x pt + EvalSum)",
+     "TFHE": "native (gate-level adder/multiplier)"
+    },
+    {
+     "op": "sign",
+     "CKKS": "approx (composite polynomial f3)",
+     "TFHE": "native (MSB of DF)"
+    }
+   ],
+   "candidates": 77,
+   "feasible": 7,
+   "rejected_by": {
+    "latency": 48,
+    "dominated parameter set (larger depth than needed)": 22
+   },
+   "chosen": {
+    "scheme": "TFHE",
+    "impl": "OpenFHE-C++",
+    "theta": "STD128/GINX",
+    "nodes": 5,
+    "platform": "Edge",
+    "status": "feasible",
+    "mem_MB": 449.1,
+    "acc": 0.9364,
+    "acc_flag": null,
+    "pred_min": 8.47,
+    "measured_min": null,
+    "measured_role": null
+   },
+   "baselines": {
+    "fixed_library_1node_NuFHE_min": 430.8,
+    "best_library_1node_min": 35.1,
+    "manual_submitted": {
+     "impl": "OpenFHE-C++",
+     "nodes": 11,
+     "measured_min": 4.15
+    },
+    "rule_based_fig1": "TFHE, distributed (implementation and n not determined)",
+    "oracle_over_measured": {
+     "impl": "OpenFHE-C++",
+     "nodes": 11,
+     "measured_min": 4.15
+    }
+   },
+   "solver_runtime_ms": 0.086
+  },
+  "KNN_Edge_Lmax60_minNodes": {
+   "inputs": {
+    "workload": "KNN",
+    "platform": "Edge",
+    "mem_budget_MB": 8192,
+    "A_min": 0.9,
+    "rows": 1,
+    "l_max": 60,
+    "objective": "min_nodes"
+   },
+   "operators": [
+    {
+     "op": "distance",
+     "CKKS": "native (sub, square, EvalSum)",
+     "TFHE": "native (gate-level)"
+    },
+    {
+     "op": "top-k",
+     "CKKS": "approx (polynomial comparisons (third-party knn_ckks))",
+     "TFHE": "native (bubble sort or K-Max)"
+    },
+    {
+     "op": "vote",
+     "CKKS": "approx (polynomial comparison)",
+     "TFHE": "native (adder + MSB)"
+    }
+   ],
+   "candidates": 55,
+   "feasible": 21,
+   "rejected_by": {
+    "latency": 34
+   },
+   "chosen": {
+    "scheme": "TFHE",
+    "impl": "OpenFHE-C++-KMax",
+    "theta": "STD128/GINX",
+    "nodes": 3,
+    "platform": "Edge",
+    "status": "feasible",
+    "mem_MB": 449.2,
+    "acc": null,
+    "acc_flag": "accuracy unverified (not measured on WDBC for this scheme)",
+    "pred_min": 51.43,
+    "measured_min": 47,
+    "measured_role": "calibration"
+   },
+   "baselines": {
+    "fixed_library_1node_NuFHE_min": 663.6,
+    "best_library_1node_min": 139.8,
+    "manual_submitted": {
+     "impl": "OpenFHE-C++-KMax",
+     "nodes": 8,
+     "measured_min": 24.06
+    },
+    "rule_based_fig1": "TFHE, distributed (implementation and n not determined)",
+    "oracle_over_measured": {
+     "impl": "OpenFHE-C++-KMax",
+     "nodes": 8,
+     "measured_min": 24.06
+    }
+   },
+   "solver_runtime_ms": 0.082
+  },
+  "SVM_Cloud_exact": {
+   "inputs": {
+    "workload": "SVM",
+    "platform": "Cloud",
+    "mem_budget_MB": 8192,
+    "A_min": 0.9,
+    "rows": 1,
+    "exact_decisions": true
+   },
+   "operators": [
+    {
+     "op": "dot",
+     "CKKS": "native (ct x pt + EvalSum)",
+     "TFHE": "native (gate-level adder/multiplier)"
+    },
+    {
+     "op": "sign",
+     "CKKS": "approx (composite polynomial f3)",
+     "TFHE": "native (MSB of DF)"
+    }
+   ],
+   "candidates": 2,
+   "feasible": 1,
+   "rejected_by": {
+    "operator": 1
+   },
+   "chosen": {
+    "scheme": "TFHE",
+    "impl": "OpenFHE-C++",
+    "theta": "STD128/GINX",
+    "nodes": 1,
+    "platform": "Cloud",
+    "status": "feasible",
+    "mem_MB": 449.7,
+    "acc": 0.9364,
+    "acc_flag": null,
+    "pred_min": 15.77,
+    "measured_min": 15.77,
+    "measured_role": "lookup (cloud: measured value used directly, not a prediction)"
+   },
+   "baselines": {
+    "all_CKKS_min": 0.3,
+    "all_TFHE_min": 15.77,
+    "rule_based_fig1": "CKKS if all operators CKKS-feasible, else TFHE",
+    "measured": {
+     "CKKS/OpenFHE": 0.3,
+     "TFHE/OpenFHE-C++": 15.77
+    }
+   },
+   "solver_runtime_ms": 0.006
+  },
+  "SVM_Edge_batch568": {
+   "inputs": {
+    "workload": "SVM",
+    "platform": "Edge",
+    "mem_budget_MB": 8192,
+    "A_min": 0.9,
+    "rows": 568
+   },
+   "operators": [
+    {
+     "op": "dot",
+     "CKKS": "native (ct x pt + EvalSum)",
+     "TFHE": "native (gate-level adder/multiplier)"
+    },
+    {
+     "op": "sign",
+     "CKKS": "approx (composite polynomial f3)",
+     "TFHE": "native (MSB of DF)"
+    }
+   ],
+   "candidates": 77,
+   "feasible": 33,
+   "rejected_by": {
+    "latency": 11,
+    "dominated parameter set (larger depth than needed)": 22,
+    "memory": 11
+   },
+   "chosen": {
+    "scheme": "TFHE",
+    "impl": "OpenFHE-C++",
+    "theta": "STD128/GINX",
+    "nodes": 11,
+    "platform": "Edge",
+    "status": "feasible",
+    "mem_MB": 483.9,
+    "acc": 0.9364,
+    "acc_flag": null,
+    "pred_min": 4.82,
+    "measured_min": 4.15,
+    "measured_role": "validation"
+   },
+   "baselines": {
+    "fixed_library_1node_NuFHE_min": 430.8,
+    "best_library_1node_min": 35.1,
+    "manual_submitted": {
+     "impl": "OpenFHE-C++",
+     "nodes": 11,
+     "measured_min": 4.15
+    },
+    "rule_based_fig1": "TFHE, distributed (implementation and n not determined)",
+    "oracle_over_measured": {
+     "impl": "OpenFHE-C++",
+     "nodes": 11,
+     "measured_min": 4.15
+    }
+   },
+   "solver_runtime_ms": 0.087
+  }
+ }
+}

@@ -1,0 +1,333 @@
+{
+ "dataset": {
+  "rows": 569,
+  "cols": 30,
+  "features_used": "10 mean features",
+  "protocol": "StratifiedKFold(5, shuffle, seeds 0..4), StandardScaler fit on train fold only",
+  "note_568": "pandas.read_csv on wdbc.data without header=None consumes the first sample as a header -> 568 rows"
+ },
+ "LR_f2": {
+  "acc_plain": [
+   0.9399,
+   0.003
+  ],
+  "auc_plain": [
+   0.9848,
+   0.0004
+  ],
+  "acc_q16": [
+   0.9325,
+   0.0051
+  ],
+  "auc_q16_df": [
+   0.9837,
+   0.0008
+  ],
+  "label_agree_q16_vs_plain": [
+   0.9856,
+   0.0036
+  ],
+  "acc_apsig_label": [
+   0.9325,
+   0.0051
+  ],
+  "auc_apsig": [
+   0.9485,
+   0.0026
+  ],
+  "brier_sigmoid": [
+   0.0447,
+   0.001
+  ],
+  "brier_apsig": [
+   0.0601,
+   0.0032
+  ],
+  "ece_sigmoid": [
+   0.0461,
+   0.0044
+  ],
+  "ece_apsig": [
+   0.0468,
+   0.0049
+  ],
+  "df_overflow_frac": [
+   0.0,
+   0.0
+  ],
+  "D_saturated_frac": [
+   0.0,
+   0.0
+  ]
+ },
+ "LR_f3": {
+  "acc_plain": [
+   0.9399,
+   0.003
+  ],
+  "auc_plain": [
+   0.9848,
+   0.0004
+  ],
+  "acc_q16": [
+   0.9403,
+   0.0025
+  ],
+  "auc_q16_df": [
+   0.9846,
+   0.0006
+  ],
+  "label_agree_q16_vs_plain": [
+   0.9961,
+   0.0017
+  ],
+  "acc_apsig_label": [
+   0.9403,
+   0.0025
+  ],
+  "auc_apsig": [
+   0.9384,
+   0.008
+  ],
+  "brier_sigmoid": [
+   0.0447,
+   0.001
+  ],
+  "brier_apsig": [
+   0.0573,
+   0.0023
+  ],
+  "ece_sigmoid": [
+   0.0461,
+   0.0044
+  ],
+  "ece_apsig": [
+   0.0449,
+   0.0027
+  ],
+  "df_overflow_frac": [
+   0.0,
+   0.0
+  ],
+  "D_saturated_frac": [
+   0.0028,
+   0.0008
+  ]
+ },
+ "LR_f4": {
+  "acc_plain": [
+   0.9399,
+   0.003
+  ],
+  "auc_plain": [
+   0.9848,
+   0.0004
+  ],
+  "acc_q16": [
+   0.9399,
+   0.0013
+  ],
+  "auc_q16_df": [
+   0.9848,
+   0.0003
+  ],
+  "label_agree_q16_vs_plain": [
+   0.9965,
+   0.0
+  ],
+  "acc_apsig_label": [
+   0.9399,
+   0.0013
+  ],
+  "auc_apsig": [
+   0.961,
+   0.0031
+  ],
+  "brier_sigmoid": [
+   0.0447,
+   0.001
+  ],
+  "brier_apsig": [
+   0.0579,
+   0.0012
+  ],
+  "ece_sigmoid": [
+   0.0461,
+   0.0044
+  ],
+  "ece_apsig": [
+   0.0536,
+   0.0018
+  ],
+  "df_overflow_frac": [
+   0.0,
+   0.0
+  ],
+  "D_saturated_frac": [
+   0.3261,
+   0.0049
+  ]
+ },
+ "SVM_f2": {
+  "acc_plain": [
+   0.9381,
+   0.002
+  ],
+  "auc_plain": [
+   0.9845,
+   0.0007
+  ],
+  "acc_q16": [
+   0.9301,
+   0.0058
+  ],
+  "auc_q16_df": [
+   0.9821,
+   0.0014
+  ],
+  "label_agree_q16_vs_plain": [
+   0.9786,
+   0.0036
+  ],
+  "acc_apsig_label": [
+   0.9301,
+   0.0058
+  ],
+  "auc_apsig": [
+   0.955,
+   0.0055
+  ],
+  "brier_sigmoid": [
+   0.0662,
+   0.0008
+  ],
+  "brier_apsig": [
+   0.0599,
+   0.0039
+  ],
+  "ece_sigmoid": [
+   0.1392,
+   0.0032
+  ],
+  "ece_apsig": [
+   0.0471,
+   0.0047
+  ],
+  "df_overflow_frac": [
+   0.0,
+   0.0
+  ],
+  "D_saturated_frac": [
+   0.0,
+   0.0
+  ]
+ },
+ "SVM_f3": {
+  "acc_plain": [
+   0.9381,
+   0.002
+  ],
+  "auc_plain": [
+   0.9845,
+   0.0007
+  ],
+  "acc_q16": [
+   0.9364,
+   0.002
+  ],
+  "auc_q16_df": [
+   0.9843,
+   0.0007
+  ],
+  "label_agree_q16_vs_plain": [
+   0.9919,
+   0.0041
+  ],
+  "acc_apsig_label": [
+   0.9364,
+   0.002
+  ],
+  "auc_apsig": [
+   0.9429,
+   0.0051
+  ],
+  "brier_sigmoid": [
+   0.0662,
+   0.0008
+  ],
+  "brier_apsig": [
+   0.0583,
+   0.0011
+  ],
+  "ece_sigmoid": [
+   0.1392,
+   0.0032
+  ],
+  "ece_apsig": [
+   0.0401,
+   0.0015
+  ],
+  "df_overflow_frac": [
+   0.0,
+   0.0
+  ],
+  "D_saturated_frac": [
+   0.0,
+   0.0
+  ]
+ },
+ "SVM_f4": {
+  "acc_plain": [
+   0.9381,
+   0.002
+  ],
+  "auc_plain": [
+   0.9845,
+   0.0007
+  ],
+  "acc_q16": [
+   0.9371,
+   0.0023
+  ],
+  "auc_q16_df": [
+   0.9844,
+   0.0009
+  ],
+  "label_agree_q16_vs_plain": [
+   0.9947,
+   0.0016
+  ],
+  "acc_apsig_label": [
+   0.9371,
+   0.0023
+  ],
+  "auc_apsig": [
+   0.9379,
+   0.0025
+  ],
+  "brier_sigmoid": [
+   0.0662,
+   0.0008
+  ],
+  "brier_apsig": [
+   0.06,
+   0.0019
+  ],
+  "ece_sigmoid": [
+   0.1392,
+   0.0032
+  ],
+  "ece_apsig": [
+   0.0464,
+   0.0044
+  ],
+  "df_overflow_frac": [
+   0.0,
+   0.0
+  ],
+  "D_saturated_frac": [
+   0.0168,
+   0.0018
+  ]
+ }
+}

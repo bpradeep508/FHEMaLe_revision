@@ -1,0 +1,1026 @@
+{
+ "note": "Part A uses only calibrated models of measured data (exp3b). Part B is SYNTHETIC.",
+ "A1_milp_vs_enumeration": {
+  "SVM_Edge": {
+   "candidates": 77,
+   "free_binaries": 33,
+   "milp_choice": "TFHE/OpenFHE-C++/STD128/GINX/n=11",
+   "milp_objective_min": 4.82,
+   "same_as_enumeration": true,
+   "milp_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "bb_nodes": 0,
+   "mip_gap": 0.0,
+   "lp_relaxation_value": 4.82,
+   "milp_ms": 1.054,
+   "enumeration_ms": 0.0083
+  },
+  "KNN_Edge": {
+   "candidates": 55,
+   "free_binaries": 44,
+   "milp_choice": "TFHE/OpenFHE-C++-KMax/STD128/GINX/n=11",
+   "milp_objective_min": 18.76,
+   "same_as_enumeration": true,
+   "milp_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "bb_nodes": 0,
+   "mip_gap": 0.0,
+   "lp_relaxation_value": 18.76,
+   "milp_ms": 1.115,
+   "enumeration_ms": 0.0092
+  },
+  "LR_Edge": {
+   "candidates": 77,
+   "free_binaries": 33,
+   "milp_choice": "TFHE/OpenFHE-C++/STD128/GINX/n=11",
+   "milp_objective_min": 9.58,
+   "same_as_enumeration": true,
+   "milp_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "bb_nodes": 0,
+   "mip_gap": 0.0,
+   "lp_relaxation_value": 9.58,
+   "milp_ms": 1.056,
+   "enumeration_ms": 0.0079
+  },
+  "SVM_Cloud": {
+   "candidates": 2,
+   "free_binaries": 2,
+   "milp_choice": "CKKS/OpenFHE/depth50-unpacked (submitted)/n=1",
+   "milp_objective_min": 0.3,
+   "same_as_enumeration": true,
+   "milp_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "bb_nodes": 0,
+   "mip_gap": 0.0,
+   "lp_relaxation_value": 0.3,
+   "milp_ms": 0.592,
+   "enumeration_ms": 0.0006
+  },
+  "KNN_Cloud": {
+   "candidates": 3,
+   "free_binaries": 3,
+   "milp_choice": "TFHE/OpenFHE-C++-KMax/STD128/GINX/n=1",
+   "milp_objective_min": 42.0,
+   "same_as_enumeration": true,
+   "milp_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "bb_nodes": 0,
+   "mip_gap": 0.0,
+   "lp_relaxation_value": 42.0,
+   "milp_ms": 0.613,
+   "enumeration_ms": 0.0008
+  },
+  "SVM_Edge_Lmax10_minNodes": {
+   "candidates": 77,
+   "free_binaries": 33,
+   "milp_choice": "TFHE/OpenFHE-C++/STD128/GINX/n=5",
+   "milp_objective_min": 8.47,
+   "same_as_enumeration": true,
+   "milp_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "bb_nodes": 1,
+   "mip_gap": 0.0,
+   "lp_relaxation_value": 40848.323,
+   "milp_ms": 3.965,
+   "enumeration_ms": 0.0069
+  },
+  "KNN_Edge_Lmax60_minNodes": {
+   "candidates": 55,
+   "free_binaries": 44,
+   "milp_choice": "TFHE/OpenFHE-C++-KMax/STD128/GINX/n=3",
+   "milp_objective_min": 51.43,
+   "same_as_enumeration": true,
+   "milp_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "bb_nodes": 1,
+   "mip_gap": 0.0,
+   "lp_relaxation_value": 26244.328,
+   "milp_ms": 3.707,
+   "enumeration_ms": 0.0079
+  },
+  "SVM_Cloud_exact": {
+   "candidates": 2,
+   "free_binaries": 1,
+   "milp_choice": "TFHE/OpenFHE-C++/STD128/GINX/n=1",
+   "milp_objective_min": 15.77,
+   "same_as_enumeration": true,
+   "milp_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "bb_nodes": 0,
+   "mip_gap": 0.0,
+   "lp_relaxation_value": 15.77,
+   "milp_ms": 0.589,
+   "enumeration_ms": 0.0004
+  },
+  "SVM_Edge_batch568": {
+   "candidates": 77,
+   "free_binaries": 33,
+   "milp_choice": "TFHE/OpenFHE-C++/STD128/GINX/n=11",
+   "milp_objective_min": 4.82,
+   "same_as_enumeration": true,
+   "milp_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "bb_nodes": 0,
+   "mip_gap": 0.0,
+   "lp_relaxation_value": 4.82,
+   "milp_ms": 1.03,
+   "enumeration_ms": 0.0079
+  }
+ },
+ "A2_pareto": {
+  "SVM_Edge": {
+   "front": [
+    {
+     "impl": "OpenFHE-C++",
+     "nodes": 11,
+     "pred_latency_min": 4.82,
+     "pred_energy_kJ": 20.36,
+     "measured_min": 4.15,
+     "role": "validation"
+    },
+    {
+     "impl": "OpenFHE-C++",
+     "nodes": 10,
+     "pred_latency_min": 5.13,
+     "pred_energy_kJ": 19.7,
+     "measured_min": null,
+     "role": null
+    },
+    {
+     "impl": "OpenFHE-C++",
+     "nodes": 9,
+     "pred_latency_min": 5.5,
+     "pred_energy_kJ": 19.01,
+     "measured_min": null,
+     "role": null
+    },
+    {
+     "impl": "OpenFHE-C++",
+     "nodes": 8,
+     "pred_latency_min": 5.96,
+     "pred_energy_kJ": 18.31,
+     "measured_min": null,
+     "role": null
+    },
+    {
+     "impl": "OpenFHE-C++",
+     "nodes": 7,
+     "pred_latency_min": 6.56,
+     "pred_energy_kJ": 17.63,
+     "measured_min": null,
+     "role": null
+    },
+    {
+     "impl": "OpenFHE-C++",
+     "nodes": 6,
+     "pred_latency_min": 7.36,
+     "pred_energy_kJ": 16.96,
+     "measured_min": null,
+     "role": null
+    },
+    {
+     "impl": "OpenFHE-C++",
+     "nodes": 5,
+     "pred_latency_min": 8.47,
+     "pred_energy_kJ": 16.26,
+     "measured_min": null,
+     "role": null
+    },
+    {
+     "impl": "OpenFHE-C++",
+     "nodes": 4,
+     "pred_latency_min": 10.14,
+     "pred_energy_kJ": 15.58,
+     "measured_min": null,
+     "role": null
+    },
+    {
+     "impl": "OpenFHE-C++",
+     "nodes": 3,
+     "pred_latency_min": 12.93,
+     "pred_energy_kJ": 14.9,
+     "measured_min": 12.55,
+     "role": "calibration"
+    },
+    {
+     "impl": "OpenFHE-C++",
+     "nodes": 2,
+     "pred_latency_min": 18.5,
+     "pred_energy_kJ": 14.21,
+     "measured_min": 19.01,
+     "role": "calibration"
+    },
+    {
+     "impl": "OpenFHE-C++",
+     "nodes": 1,
+     "pred_latency_min": 35.23,
+     "pred_energy_kJ": 13.53,
+     "measured_min": 35.1,
+     "role": "calibration"
+    }
+   ],
+   "front_size": 11,
+   "bruteforce_front_size": 11,
+   "energy_model": "pred_latency x nodes x 6.4 W (predicted, not measured)"
+  },
+  "KNN_Edge": {
+   "front": [
+    {
+     "impl": "OpenFHE-C++-KMax",
+     "nodes": 11,
+     "pred_latency_min": 18.76,
+     "pred_energy_kJ": 79.24,
+     "measured_min": null,
+     "role": null
+    },
+    {
+     "impl": "OpenFHE-C++-KMax",
+     "nodes": 10,
+     "pred_latency_min": 19.98,
+     "pred_energy_kJ": 76.72,
+     "measured_min": null,
+     "role": null
+    },
+    {
+     "impl": "OpenFHE-C++-KMax",
+     "nodes": 9,
+     "pred_latency_min": 21.48,
+     "pred_energy_kJ": 74.23,
+     "measured_min": null,
+     "role": null
+    },
+    {
+     "impl": "OpenFHE-C++-KMax",
+     "nodes": 8,
+     "pred_latency_min": 23.35,
+     "pred_energy_kJ": 71.73,
+     "measured_min": 24.06,
+     "role": "validation"
+    },
+    {
+     "impl": "OpenFHE-C++-KMax",
+     "nodes": 7,
+     "pred_latency_min": 25.76,
+     "pred_energy_kJ": 69.24,
+     "measured_min": null,
+     "role": null
+    },
+    {
+     "impl": "OpenFHE-C++-KMax",
+     "nodes": 6,
+     "pred_latency_min": 28.97,
+     "pred_energy_kJ": 66.75,
+     "measured_min": null,
+     "role": null
+    },
+    {
+     "impl": "OpenFHE-C++-KMax",
+     "nodes": 5,
+     "pred_latency_min": 33.46,
+     "pred_energy_kJ": 64.24,
+     "measured_min": null,
+     "role": null
+    },
+    {
+     "impl": "OpenFHE-C++-KMax",
+     "nodes": 4,
+     "pred_latency_min": 40.2,
+     "pred_energy_kJ": 61.75,
+     "measured_min": null,
+     "role": null
+    },
+    {
+     "impl": "OpenFHE-C++-KMax",
+     "nodes": 3,
+     "pred_latency_min": 51.43,
+     "pred_energy_kJ": 59.25,
+     "measured_min": 47,
+     "role": "calibration"
+    },
+    {
+     "impl": "OpenFHE-C++-KMax",
+     "nodes": 2,
+     "pred_latency_min": 73.89,
+     "pred_energy_kJ": 56.75,
+     "measured_min": 79.8,
+     "role": "calibration"
+    },
+    {
+     "impl": "OpenFHE-C++-KMax",
+     "nodes": 1,
+     "pred_latency_min": 141.28,
+     "pred_energy_kJ": 54.25,
+     "measured_min": 139.8,
+     "role": "calibration"
+    }
+   ],
+   "front_size": 11,
+   "bruteforce_front_size": 11,
+   "energy_model": "pred_latency x nodes x 6.4 W (predicted, not measured)"
+  },
+  "LR_Edge": {
+   "front": [
+    {
+     "impl": "OpenFHE-C++",
+     "nodes": 11,
+     "pred_latency_min": 9.58,
+     "pred_energy_kJ": 40.47,
+     "measured_min": 7.82,
+     "role": "validation"
+    },
+    {
+     "impl": "OpenFHE-C++",
+     "nodes": 10,
+     "pred_latency_min": 9.96,
+     "pred_energy_kJ": 38.25,
+     "measured_min": null,
+     "role": null
+    },
+    {
+     "impl": "OpenFHE-C++",
+     "nodes": 9,
+     "pred_latency_min": 10.42,
+     "pred_energy_kJ": 36.01,
+     "measured_min": null,
+     "role": null
+    },
+    {
+     "impl": "OpenFHE-C++",
+     "nodes": 8,
+     "pred_latency_min": 11.0,
+     "pred_energy_kJ": 33.79,
+     "measured_min": null,
+     "role": null
+    },
+    {
+     "impl": "OpenFHE-C++",
+     "nodes": 7,
+     "pred_latency_min": 11.75,
+     "pred_energy_kJ": 31.58,
+     "measured_min": null,
+     "role": null
+    },
+    {
+     "impl": "OpenFHE-C++",
+     "nodes": 6,
+     "pred_latency_min": 12.74,
+     "pred_energy_kJ": 29.35,
+     "measured_min": null,
+     "role": null
+    },
+    {
+     "impl": "OpenFHE-C++",
+     "nodes": 5,
+     "pred_latency_min": 14.13,
+     "pred_energy_kJ": 27.13,
+     "measured_min": null,
+     "role": null
+    },
+    {
+     "impl": "OpenFHE-C++",
+     "nodes": 4,
+     "pred_latency_min": 16.21,
+     "pred_energy_kJ": 24.9,
+     "measured_min": null,
+     "role": null
+    },
+    {
+     "impl": "OpenFHE-C++",
+     "nodes": 3,
+     "pred_latency_min": 19.68,
+     "pred_energy_kJ": 22.67,
+     "measured_min": 19.55,
+     "role": "calibration"
+    },
+    {
+     "impl": "OpenFHE-C++",
+     "nodes": 2,
+     "pred_latency_min": 26.62,
+     "pred_energy_kJ": 20.44,
+     "measured_min": 26.8,
+     "role": "calibration"
+    },
+    {
+     "impl": "OpenFHE-C++",
+     "nodes": 1,
+     "pred_latency_min": 47.45,
+     "pred_energy_kJ": 18.22,
+     "measured_min": 47.41,
+     "role": "calibration"
+    }
+   ],
+   "front_size": 11,
+   "bruteforce_front_size": 11,
+   "energy_model": "pred_latency x nodes x 6.4 W (predicted, not measured)"
+  }
+ },
+ "A3_baselines": {
+  "edge": {
+   "SVM_Edge": {
+    "ADT (MILP = enumeration)": {
+     "choice": "OpenFHE-C++, n=11",
+     "latency_min": 4.15,
+     "source": "measured",
+     "pred_ratio_to_ADT": 1.0
+    },
+    "fixed library, 1 node (NuFHE)": {
+     "choice": "NuFHE, n=1",
+     "latency_min": 430.8,
+     "source": "measured",
+     "pred_ratio_to_ADT": 88.67
+    },
+    "fixed library, max nodes (NuFHE)": {
+     "choice": "NuFHE, n=11",
+     "latency_min": 34,
+     "source": "measured",
+     "pred_ratio_to_ADT": 3.9
+    },
+    "best library at 1 node": {
+     "choice": "OpenFHE-C++, n=1",
+     "latency_min": 35.1,
+     "source": "measured",
+     "pred_ratio_to_ADT": 7.31
+    },
+    "max nodes + library fastest at n=1 (greedy)": {
+     "choice": "OpenFHE-C++, n=11",
+     "latency_min": 4.15,
+     "source": "measured",
+     "pred_ratio_to_ADT": 1.0
+    },
+    "manual (first submission)": {
+     "choice": "OpenFHE-C++, n=11",
+     "latency_min": 4.15,
+     "source": "measured",
+     "pred_ratio_to_ADT": 1.0
+    },
+    "random_search_expected_pred_ratio": {
+     "random search, k=5": 1.826,
+     "random search, k=10": 1.234,
+     "random search, k=20": 1.046
+    }
+   },
+   "LR_Edge": {
+    "ADT (MILP = enumeration)": {
+     "choice": "OpenFHE-C++, n=11",
+     "latency_min": 7.82,
+     "source": "measured",
+     "pred_ratio_to_ADT": 1.0
+    },
+    "fixed library, 1 node (NuFHE)": {
+     "choice": "NuFHE, n=1",
+     "latency_min": 624.6,
+     "source": "measured",
+     "pred_ratio_to_ADT": 64.96
+    },
+    "fixed library, max nodes (NuFHE)": {
+     "choice": "NuFHE, n=11",
+     "latency_min": 56,
+     "source": "measured",
+     "pred_ratio_to_ADT": 2.22
+    },
+    "best library at 1 node": {
+     "choice": "OpenFHE-C++, n=1",
+     "latency_min": 47.41,
+     "source": "measured",
+     "pred_ratio_to_ADT": 4.95
+    },
+    "max nodes + library fastest at n=1 (greedy)": {
+     "choice": "OpenFHE-C++, n=11",
+     "latency_min": 7.82,
+     "source": "measured",
+     "pred_ratio_to_ADT": 1.0
+    },
+    "manual (first submission)": {
+     "choice": "OpenFHE-C++, n=11",
+     "latency_min": 7.82,
+     "source": "measured",
+     "pred_ratio_to_ADT": 1.0
+    },
+    "random_search_expected_pred_ratio": {
+     "random search, k=5": 1.358,
+     "random search, k=10": 1.099,
+     "random search, k=20": 1.025
+    }
+   },
+   "KNN_Edge": {
+    "ADT (MILP = enumeration)": {
+     "choice": "OpenFHE-C++-KMax, n=11",
+     "latency_min": 18.76,
+     "source": "predicted",
+     "pred_ratio_to_ADT": 1.0
+    },
+    "fixed library, 1 node (NuFHE)": {
+     "choice": "NuFHE, n=1",
+     "latency_min": 663.6,
+     "source": "measured",
+     "pred_ratio_to_ADT": 35.38
+    },
+    "fixed library, max nodes (NuFHE)": {
+     "choice": "NuFHE, n=11",
+     "latency_min": 59.74,
+     "source": "predicted",
+     "pred_ratio_to_ADT": 3.18
+    },
+    "best library at 1 node": {
+     "choice": "OpenFHE-C++-KMax, n=1",
+     "latency_min": 139.8,
+     "source": "measured",
+     "pred_ratio_to_ADT": 7.53
+    },
+    "max nodes + library fastest at n=1 (greedy)": {
+     "choice": "OpenFHE-C++-KMax, n=11",
+     "latency_min": 18.76,
+     "source": "predicted",
+     "pred_ratio_to_ADT": 1.0
+    },
+    "manual (first submission)": {
+     "choice": "OpenFHE-C++-KMax, n=8",
+     "latency_min": 24.06,
+     "source": "measured",
+     "pred_ratio_to_ADT": 1.24
+    },
+    "random_search_expected_pred_ratio": {
+     "random search, k=5": 1.619,
+     "random search, k=10": 1.271,
+     "random search, k=20": 1.093
+    }
+   }
+  },
+  "cloud": {
+   "SVM_Cloud": {
+    "ADT": "CKKS/OpenFHE 0.30 min",
+    "source": "lookup of Table 5 measurements",
+    "CKKS-only tool": "OpenFHE 0.30 min, ratio 1.00",
+    "TFHE-only tool": "OpenFHE-C++ 15.77 min, ratio 52.57"
+   },
+   "KNN_Cloud": {
+    "ADT": "TFHE/OpenFHE-C++-KMax 42.00 min",
+    "source": "lookup of Table 5 measurements",
+    "CKKS-only tool": "OpenFHE 119.70 min, ratio 2.85",
+    "TFHE-only tool": "OpenFHE-C++-KMax 42.00 min, ratio 1.00"
+   },
+   "SVM_Cloud_exact": {
+    "ADT": "TFHE/OpenFHE-C++ 15.77 min",
+    "source": "lookup of Table 5 measurements",
+    "CKKS-only tool": "infeasible (rejected by policy)",
+    "TFHE-only tool": "OpenFHE-C++ 15.77 min, ratio 1.00"
+   }
+  }
+ },
+ "B_synthetic_scaling": [
+  {
+   "synthetic": true,
+   "K_operators": 2,
+   "R_impl_per_op": 3,
+   "N_max": 11,
+   "n_theta": 2,
+   "deployments_J": 132,
+   "joint_space": 1188,
+   "binaries": 924,
+   "seed": 0,
+   "milp_s": 0.12,
+   "milp_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "milp_gap": 0.0,
+   "milp_bb_nodes": 1,
+   "enum_s": 0.0,
+   "enum_fraction_done": 1.0,
+   "enum_s_full_extrapolated": null,
+   "milp_equals_enum": true,
+   "ratio_greedy": 1.0,
+   "ratio_exact_only": 1.7415,
+   "ratio_two_stage": 1.0
+  },
+  {
+   "synthetic": true,
+   "K_operators": 2,
+   "R_impl_per_op": 3,
+   "N_max": 11,
+   "n_theta": 2,
+   "deployments_J": 132,
+   "joint_space": 1188,
+   "binaries": 924,
+   "seed": 1,
+   "milp_s": 0.063,
+   "milp_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "milp_gap": 0.0,
+   "milp_bb_nodes": 1,
+   "enum_s": 0.0,
+   "enum_fraction_done": 1.0,
+   "enum_s_full_extrapolated": null,
+   "milp_equals_enum": true,
+   "ratio_greedy": 1.2006,
+   "ratio_exact_only": 1.2006,
+   "ratio_two_stage": 1.0182
+  },
+  {
+   "synthetic": true,
+   "K_operators": 2,
+   "R_impl_per_op": 3,
+   "N_max": 11,
+   "n_theta": 2,
+   "deployments_J": 132,
+   "joint_space": 1188,
+   "binaries": 924,
+   "seed": 2,
+   "milp_s": 0.203,
+   "milp_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "milp_gap": 0.0,
+   "milp_bb_nodes": 1,
+   "enum_s": 0.0,
+   "enum_fraction_done": 1.0,
+   "enum_s_full_extrapolated": null,
+   "milp_equals_enum": true,
+   "ratio_greedy": 1.1357,
+   "ratio_exact_only": 1.1884,
+   "ratio_two_stage": 1.0
+  },
+  {
+   "synthetic": true,
+   "K_operators": 4,
+   "R_impl_per_op": 3,
+   "N_max": 11,
+   "n_theta": 2,
+   "deployments_J": 132,
+   "joint_space": 10692,
+   "binaries": 1716,
+   "seed": 0,
+   "milp_s": 0.458,
+   "milp_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "milp_gap": 0.0,
+   "milp_bb_nodes": 1,
+   "enum_s": 0.01,
+   "enum_fraction_done": 1.0,
+   "enum_s_full_extrapolated": null,
+   "milp_equals_enum": true,
+   "ratio_greedy": 1.0,
+   "ratio_exact_only": 2.8823,
+   "ratio_two_stage": 1.3047
+  },
+  {
+   "synthetic": true,
+   "K_operators": 4,
+   "R_impl_per_op": 3,
+   "N_max": 11,
+   "n_theta": 2,
+   "deployments_J": 132,
+   "joint_space": 10692,
+   "binaries": 1716,
+   "seed": 1,
+   "milp_s": 0.551,
+   "milp_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "milp_gap": 0.0,
+   "milp_bb_nodes": 1,
+   "enum_s": 0.01,
+   "enum_fraction_done": 1.0,
+   "enum_s_full_extrapolated": null,
+   "milp_equals_enum": true,
+   "ratio_greedy": 1.3252,
+   "ratio_exact_only": 1.9569,
+   "ratio_two_stage": 1.0
+  },
+  {
+   "synthetic": true,
+   "K_operators": 4,
+   "R_impl_per_op": 3,
+   "N_max": 11,
+   "n_theta": 2,
+   "deployments_J": 132,
+   "joint_space": 10692,
+   "binaries": 1716,
+   "seed": 2,
+   "milp_s": 0.555,
+   "milp_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "milp_gap": 0.0,
+   "milp_bb_nodes": 0,
+   "enum_s": 0.01,
+   "enum_fraction_done": 1.0,
+   "enum_s_full_extrapolated": null,
+   "milp_equals_enum": true,
+   "ratio_greedy": 1.2173,
+   "ratio_exact_only": 1.5936,
+   "ratio_two_stage": 1.0391
+  },
+  {
+   "synthetic": true,
+   "K_operators": 6,
+   "R_impl_per_op": 3,
+   "N_max": 11,
+   "n_theta": 3,
+   "deployments_J": 198,
+   "joint_space": 144342,
+   "binaries": 3762,
+   "seed": 0,
+   "milp_s": 1.62,
+   "milp_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "milp_gap": 0.0,
+   "milp_bb_nodes": 1,
+   "enum_s": 0.15,
+   "enum_fraction_done": 1.0,
+   "enum_s_full_extrapolated": null,
+   "milp_equals_enum": true,
+   "ratio_greedy": 1.0,
+   "ratio_exact_only": 1.5253,
+   "ratio_two_stage": 1.0
+  },
+  {
+   "synthetic": true,
+   "K_operators": 6,
+   "R_impl_per_op": 3,
+   "N_max": 11,
+   "n_theta": 3,
+   "deployments_J": 198,
+   "joint_space": 144342,
+   "binaries": 3762,
+   "seed": 1,
+   "milp_s": 1.297,
+   "milp_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "milp_gap": 0.0,
+   "milp_bb_nodes": 1,
+   "enum_s": 0.15,
+   "enum_fraction_done": 1.0,
+   "enum_s_full_extrapolated": null,
+   "milp_equals_enum": true,
+   "ratio_greedy": 1.0,
+   "ratio_exact_only": 1.465,
+   "ratio_two_stage": 1.0
+  },
+  {
+   "synthetic": true,
+   "K_operators": 6,
+   "R_impl_per_op": 3,
+   "N_max": 11,
+   "n_theta": 3,
+   "deployments_J": 198,
+   "joint_space": 144342,
+   "binaries": 3762,
+   "seed": 2,
+   "milp_s": 1.519,
+   "milp_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "milp_gap": 0.0,
+   "milp_bb_nodes": 1,
+   "enum_s": 0.15,
+   "enum_fraction_done": 1.0,
+   "enum_s_full_extrapolated": null,
+   "milp_equals_enum": true,
+   "ratio_greedy": 1.0281,
+   "ratio_exact_only": 1.383,
+   "ratio_two_stage": 1.0
+  },
+  {
+   "synthetic": true,
+   "K_operators": 8,
+   "R_impl_per_op": 3,
+   "N_max": 11,
+   "n_theta": 3,
+   "deployments_J": 198,
+   "joint_space": 1299078,
+   "binaries": 4950,
+   "seed": 0,
+   "milp_s": 0.202,
+   "milp_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "milp_gap": 0.0,
+   "milp_bb_nodes": 0,
+   "enum_s": 1.35,
+   "enum_fraction_done": 1.0,
+   "enum_s_full_extrapolated": null,
+   "milp_equals_enum": true,
+   "ratio_greedy": 1.0172,
+   "ratio_exact_only": 1.7426,
+   "ratio_two_stage": 1.0
+  },
+  {
+   "synthetic": true,
+   "K_operators": 8,
+   "R_impl_per_op": 3,
+   "N_max": 11,
+   "n_theta": 3,
+   "deployments_J": 198,
+   "joint_space": 1299078,
+   "binaries": 4950,
+   "seed": 1,
+   "milp_s": 0.953,
+   "milp_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "milp_gap": 0.0,
+   "milp_bb_nodes": 1,
+   "enum_s": 1.42,
+   "enum_fraction_done": 1.0,
+   "enum_s_full_extrapolated": null,
+   "milp_equals_enum": true,
+   "ratio_greedy": 1.0,
+   "ratio_exact_only": 2.1448,
+   "ratio_two_stage": 1.0
+  },
+  {
+   "synthetic": true,
+   "K_operators": 8,
+   "R_impl_per_op": 3,
+   "N_max": 11,
+   "n_theta": 3,
+   "deployments_J": 198,
+   "joint_space": 1299078,
+   "binaries": 4950,
+   "seed": 2,
+   "milp_s": 0.794,
+   "milp_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "milp_gap": 0.0,
+   "milp_bb_nodes": 1,
+   "enum_s": 1.47,
+   "enum_fraction_done": 1.0,
+   "enum_s_full_extrapolated": null,
+   "milp_equals_enum": true,
+   "ratio_greedy": 1.187,
+   "ratio_exact_only": 1.9419,
+   "ratio_two_stage": 1.0
+  },
+  {
+   "synthetic": true,
+   "K_operators": 8,
+   "R_impl_per_op": 4,
+   "N_max": 32,
+   "n_theta": 4,
+   "deployments_J": 768,
+   "joint_space": 50331648,
+   "binaries": 25344,
+   "seed": 0,
+   "milp_s": 3.325,
+   "milp_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "milp_gap": 0.0,
+   "milp_bb_nodes": 0,
+   "enum_s": 20.02,
+   "enum_fraction_done": 0.4102,
+   "enum_s_full_extrapolated": 48.8,
+   "milp_equals_enum": null,
+   "ratio_greedy": 1.2604,
+   "ratio_exact_only": 1.5301,
+   "ratio_two_stage": 1.0014
+  },
+  {
+   "synthetic": true,
+   "K_operators": 8,
+   "R_impl_per_op": 4,
+   "N_max": 32,
+   "n_theta": 4,
+   "deployments_J": 768,
+   "joint_space": 50331648,
+   "binaries": 25344,
+   "seed": 1,
+   "milp_s": 9.521,
+   "milp_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "milp_gap": 0.0,
+   "milp_bb_nodes": 1,
+   "enum_s": 20.02,
+   "enum_fraction_done": 0.4023,
+   "enum_s_full_extrapolated": 49.8,
+   "milp_equals_enum": null,
+   "ratio_greedy": 1.0257,
+   "ratio_exact_only": 3.8328,
+   "ratio_two_stage": 1.552
+  },
+  {
+   "synthetic": true,
+   "K_operators": 8,
+   "R_impl_per_op": 4,
+   "N_max": 32,
+   "n_theta": 4,
+   "deployments_J": 768,
+   "joint_space": 50331648,
+   "binaries": 25344,
+   "seed": 2,
+   "milp_s": 1.74,
+   "milp_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "milp_gap": 0.0,
+   "milp_bb_nodes": 1,
+   "enum_s": 20.03,
+   "enum_fraction_done": 0.401,
+   "enum_s_full_extrapolated": 49.9,
+   "milp_equals_enum": null,
+   "ratio_greedy": 1.0425,
+   "ratio_exact_only": 1.9938,
+   "ratio_two_stage": 1.0
+  },
+  {
+   "synthetic": true,
+   "K_operators": 10,
+   "R_impl_per_op": 4,
+   "N_max": 64,
+   "n_theta": 4,
+   "deployments_J": 1536,
+   "joint_space": 1610612736,
+   "binaries": 62976,
+   "seed": 0,
+   "milp_s": 5.292,
+   "milp_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "milp_gap": 1.8248137824914901e-16,
+   "milp_bb_nodes": 1,
+   "enum_s": 20.56,
+   "enum_fraction_done": 0.0111,
+   "enum_s_full_extrapolated": 1857.6,
+   "milp_equals_enum": null,
+   "ratio_greedy": 1.7812,
+   "ratio_exact_only": 1.9423,
+   "ratio_two_stage": 1.0
+  },
+  {
+   "synthetic": true,
+   "K_operators": 10,
+   "R_impl_per_op": 4,
+   "N_max": 64,
+   "n_theta": 4,
+   "deployments_J": 1536,
+   "joint_space": 1610612736,
+   "binaries": 62976,
+   "seed": 1,
+   "milp_s": 5.617,
+   "milp_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "milp_gap": 0.0,
+   "milp_bb_nodes": 1,
+   "enum_s": 21.05,
+   "enum_fraction_done": 0.0111,
+   "enum_s_full_extrapolated": 1901.5,
+   "milp_equals_enum": null,
+   "ratio_greedy": 1.5759,
+   "ratio_exact_only": 2.0555,
+   "ratio_two_stage": 1.0
+  },
+  {
+   "synthetic": true,
+   "K_operators": 10,
+   "R_impl_per_op": 4,
+   "N_max": 64,
+   "n_theta": 4,
+   "deployments_J": 1536,
+   "joint_space": 1610612736,
+   "binaries": 62976,
+   "seed": 2,
+   "milp_s": 5.551,
+   "milp_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "milp_gap": 0.0,
+   "milp_bb_nodes": 1,
+   "enum_s": 21.1,
+   "enum_fraction_done": 0.0111,
+   "enum_s_full_extrapolated": 1906.7,
+   "milp_equals_enum": null,
+   "ratio_greedy": 1.0056,
+   "ratio_exact_only": 1.4917,
+   "ratio_two_stage": 1.0
+  },
+  {
+   "synthetic": true,
+   "K_operators": 12,
+   "R_impl_per_op": 4,
+   "N_max": 64,
+   "n_theta": 4,
+   "deployments_J": 1536,
+   "joint_space": 25769803776,
+   "binaries": 75264,
+   "seed": 0,
+   "milp_s": 21.777,
+   "milp_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "milp_gap": 0.0,
+   "milp_bb_nodes": 1,
+   "enum_s": 22.58,
+   "enum_fraction_done": 0.0007,
+   "enum_s_full_extrapolated": 34682.0,
+   "milp_equals_enum": null,
+   "ratio_greedy": 1.3104,
+   "ratio_exact_only": 2.0963,
+   "ratio_two_stage": 1.0
+  },
+  {
+   "synthetic": true,
+   "K_operators": 12,
+   "R_impl_per_op": 4,
+   "N_max": 64,
+   "n_theta": 4,
+   "deployments_J": 1536,
+   "joint_space": 25769803776,
+   "binaries": 75264,
+   "seed": 1,
+   "milp_s": 139.562,
+   "milp_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "milp_gap": 0.0,
+   "milp_bb_nodes": 1,
+   "enum_s": 22.59,
+   "enum_fraction_done": 0.0007,
+   "enum_s_full_extrapolated": 34700.6,
+   "milp_equals_enum": null,
+   "ratio_greedy": 1.0234,
+   "ratio_exact_only": 1.5018,
+   "ratio_two_stage": 1.0
+  },
+  {
+   "synthetic": true,
+   "K_operators": 12,
+   "R_impl_per_op": 4,
+   "N_max": 64,
+   "n_theta": 4,
+   "deployments_J": 1536,
+   "joint_space": 25769803776,
+   "binaries": 75264,
+   "seed": 2,
+   "milp_s": 25.595,
+   "milp_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "milp_gap": 0.0,
+   "milp_bb_nodes": 1,
+   "enum_s": 22.42,
+   "enum_fraction_done": 0.0007,
+   "enum_s_full_extrapolated": 34432.8,
+   "milp_equals_enum": null,
+   "ratio_greedy": 1.1186,
+   "ratio_exact_only": 1.4612,
+   "ratio_two_stage": 1.0
+  }
+ ]
+}

@@ -1,0 +1,91 @@
+% ---- A1
+\begin{tabular}{@{}lrrlrrrr@{}}
+\toprule
+Case & Binaries & Free & MILP optimum & LP relax. & B\&B nodes & MILP (ms) & $=$ enum. \\
+\midrule
+SVM, edge & 77 & 33 & TFHE, OpenFHE-C++, $n{=}$11 (4.82 min) & integral & 0 & 1.9 & yes \\
+KNN, edge & 55 & 44 & TFHE, OpenFHE-C++-KMax, $n{=}$11 (18.76 min) & integral & 0 & 2.5 & yes \\
+LR, edge & 77 & 33 & TFHE, OpenFHE-C++, $n{=}$11 (9.58 min) & integral & 0 & 2.2 & yes \\
+SVM, cloud & 2 & 2 & CKKS, OpenFHE, $n{=}$1 (0.30 min) & integral & 0 & 1.4 & yes \\
+KNN, cloud & 3 & 3 & TFHE, OpenFHE-C++-KMax, $n{=}$1 (42.00 min) & integral & 0 & 1.2 & yes \\
+SVM, edge, $L_{\max}{=}10$, \textsc{MinNodes} & 77 & 33 & TFHE, OpenFHE-C++, $n{=}$5 (8.47 min) & fractional & 1 & 7.7 & yes \\
+KNN, edge, $L_{\max}{=}60$, \textsc{MinNodes} & 55 & 44 & TFHE, OpenFHE-C++-KMax, $n{=}$3 (51.43 min) & fractional & 1 & 7.6 & yes \\
+SVM, cloud, exact decisions & 2 & 1 & TFHE, OpenFHE-C++, $n{=}$1 (15.77 min) & integral & 0 & 1.0 & yes \\
+SVM, edge, 568 rows & 77 & 33 & TFHE, OpenFHE-C++, $n{=}$11 (4.82 min) & integral & 0 & 2.3 & yes \\
+\bottomrule
+\end{tabular}
+
+% ---- A2
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Workload & $n$ & $\hat L$ (min) & $\hat E$ (kJ) & Measured $L$ (min) & Energy from measured $L$ (kJ) \\
+\midrule
+SVM & 11 & 4.82 & 20.36 & 4.15 v & 17.53 \\
+ & 10 & 5.13 & 19.70 & -- & -- \\
+ & 9 & 5.50 & 19.01 & -- & -- \\
+ & 8 & 5.96 & 18.31 & -- & -- \\
+ & 7 & 6.56 & 17.63 & -- & -- \\
+ & 6 & 7.36 & 16.96 & -- & -- \\
+ & 5 & 8.47 & 16.26 & -- & -- \\
+ & 4 & 10.14 & 15.58 & -- & -- \\
+ & 3 & 12.93 & 14.90 & 12.55 c & 14.46 \\
+ & 2 & 18.50 & 14.21 & 19.01 c & 14.60 \\
+ & 1 & 35.23 & 13.53 & 35.1 c & 13.48 \\
+\midrule
+KNN & 11 & 18.76 & 79.24 & -- & -- \\
+ & 10 & 19.98 & 76.72 & -- & -- \\
+ & 9 & 21.48 & 74.23 & -- & -- \\
+ & 8 & 23.35 & 71.73 & 24.06 v & 73.91 \\
+ & 7 & 25.76 & 69.24 & -- & -- \\
+ & 6 & 28.97 & 66.75 & -- & -- \\
+ & 5 & 33.46 & 64.24 & -- & -- \\
+ & 4 & 40.20 & 61.75 & -- & -- \\
+ & 3 & 51.43 & 59.25 & 47 c & 54.14 \\
+ & 2 & 73.89 & 56.75 & 79.8 c & 61.29 \\
+ & 1 & 141.28 & 54.25 & 139.8 c & 53.68 \\
+\midrule
+LR & 11 & 9.58 & 40.47 & 7.82 v & 33.03 \\
+ & 10 & 9.96 & 38.25 & -- & -- \\
+ & 9 & 10.42 & 36.01 & -- & -- \\
+ & 8 & 11.00 & 33.79 & -- & -- \\
+ & 7 & 11.75 & 31.58 & -- & -- \\
+ & 6 & 12.74 & 29.35 & -- & -- \\
+ & 5 & 14.13 & 27.13 & -- & -- \\
+ & 4 & 16.21 & 24.90 & -- & -- \\
+ & 3 & 19.68 & 22.67 & 19.55 c & 22.52 \\
+ & 2 & 26.62 & 20.44 & 26.8 c & 20.58 \\
+ & 1 & 47.45 & 18.22 & 47.41 c & 18.21 \\
+\bottomrule
+\end{tabular}
+
+% ---- A3
+\begin{tabular}{@{}llll@{}}
+\toprule
+Policy & SVM, edge & LR, edge & KNN, edge \\
+\midrule
+ADT (MILP = enumeration) & OpenFHE-C++, $n{=}$11: 4.15 & OpenFHE-C++, $n{=}$11: 7.82 & OpenFHE-C++-KMax, $n{=}$11: 18.76$^{p}$ \\
+fixed library, 1 node (NuFHE) & NuFHE, $n{=}$1: 430.8 & NuFHE, $n{=}$1: 624.6 & NuFHE, $n{=}$1: 663.6 \\
+fixed library, max nodes (NuFHE) & NuFHE, $n{=}$11: 34 & NuFHE, $n{=}$11: 56 & NuFHE, $n{=}$11: 59.74$^{p}$ \\
+best library at 1 node & OpenFHE-C++, $n{=}$1: 35.1 & OpenFHE-C++, $n{=}$1: 47.41 & OpenFHE-C++-KMax, $n{=}$1: 139.8 \\
+max nodes + library fastest at $n{=}1$ (greedy) & OpenFHE-C++, $n{=}$11: 4.15 & OpenFHE-C++, $n{=}$11: 7.82 & OpenFHE-C++-KMax, $n{=}$11: 18.76$^{p}$ \\
+manual (first submission) & OpenFHE-C++, $n{=}$11: 4.15 & OpenFHE-C++, $n{=}$11: 7.82 & OpenFHE-C++-KMax, $n{=}$8: 24.06 \\
+random search, $k{=}$5, expected $\hat L$ ratio to optimum & 1.83$\times$ & 1.36$\times$ & 1.62$\times$ \\
+random search, $k{=}$10, expected $\hat L$ ratio to optimum & 1.23$\times$ & 1.10$\times$ & 1.27$\times$ \\
+random search, $k{=}$20, expected $\hat L$ ratio to optimum & 1.05$\times$ & 1.02$\times$ & 1.09$\times$ \\
+\bottomrule
+\end{tabular}
+
+% ---- B (SYNTHETIC)
+\begin{tabular}{@{}rrrrrrrrrr@{}}
+\toprule
+$K$ & $R$ & $N_{\max}$ & Joint space & Binaries & MILP (s) & Enumeration (s) & Greedy & Exact-only & Two-stage \\
+\midrule
+2 & 3 & 11 & 1.2e3 & 924 & 0.12--0.39 & $<$0.01 & 1.11 / 1.20 & 1.38 / 1.74 & 1.01 / 1.02 \\
+4 & 3 & 11 & 1.1e4 & 1,716 & 0.97--1.3 & 0.01--0.02 & 1.18 / 1.33 & 2.14 / 2.88 & 1.11 / 1.30 \\
+6 & 3 & 11 & 1.4e5 & 3,762 & 3--3.6 & 0.23--0.37 & 1.01 / 1.03 & 1.46 / 1.53 & 1.00 / 1.00 \\
+8 & 3 & 11 & 1.3e6 & 4,950 & 0.41--1.8 & 2.2--3.1 & 1.07 / 1.19 & 1.94 / 2.14 & 1.00 / 1.00 \\
+8 & 4 & 32 & 5.0e7 & 25,344 & 3.4--22 & 85--91$^{x}$ & 1.11 / 1.26 & 2.45 / 3.83 & 1.18 / 1.55 \\
+10 & 4 & 64 & 1.6e9 & 62,976 & 9.5--12 & 3,316--3,487$^{x}$ & 1.45 / 1.78 & 1.83 / 2.06 & 1.00 / 1.00 \\
+12 & 4 & 64 & 2.6e10 & 75,264 & 41--290 & 60,136--63,154$^{x}$ & 1.15 / 1.31 & 1.69 / 2.10 & 1.00 / 1.00 \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,44 @@
+[
+ {
+  "scheme": "CKKS",
+  "impl": "OpenFHE",
+  "theta": "depth50-unpacked (submitted)",
+  "nodes": 1,
+  "platform": "Cloud",
+  "status": "feasible",
+  "mem_MB": 1122.0,
+  "acc": null,
+  "acc_flag": "accuracy unverified (not measured on WDBC for this scheme)",
+  "pred_min": 119.7,
+  "measured_min": 119.7,
+  "measured_role": "lookup (cloud: measured value used directly, not a prediction)"
+ },
+ {
+  "scheme": "TFHE",
+  "impl": "OpenFHE-C++",
+  "theta": "STD128/GINX",
+  "nodes": 1,
+  "platform": "Cloud",
+  "status": "feasible",
+  "mem_MB": 449.7,
+  "acc": null,
+  "acc_flag": "accuracy unverified (not measured on WDBC for this scheme)",
+  "pred_min": 62.8,
+  "measured_min": 62.8,
+  "measured_role": "lookup (cloud: measured value used directly, not a prediction)"
+ },
+ {
+  "scheme": "TFHE",
+  "impl": "OpenFHE-C++-KMax",
+  "theta": "STD128/GINX",
+  "nodes": 1,
+  "platform": "Cloud",
+  "status": "feasible",
+  "mem_MB": 449.7,
+  "acc": null,
+  "acc_flag": "accuracy unverified (not measured on WDBC for this scheme)",
+  "pred_min": 42.0,
+  "measured_min": 42.0,
+  "measured_role": "lookup (cloud: measured value used directly, not a prediction)"
+ }
+]
