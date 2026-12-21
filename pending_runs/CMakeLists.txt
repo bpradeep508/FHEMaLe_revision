@@ -1,0 +1,18 @@
+# Build the two probes against an installed OpenFHE (same template as the main code package).
+cmake_minimum_required(VERSION 3.16.3)
+project(fhemale_pending_probes CXX)
+set(CMAKE_CXX_STANDARD 17)
+find_package(OpenFHE CONFIG REQUIRED)
+set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} ${OpenFHE_CXX_FLAGS}")
+include_directories(${OPENMP_INCLUDES} ${OpenFHE_INCLUDE} ${OpenFHE_INCLUDE}/third-party/include
+                    ${OpenFHE_INCLUDE}/core ${OpenFHE_INCLUDE}/pke ${OpenFHE_INCLUDE}/binfhe)
+link_directories(${OpenFHE_LIBDIR} ${OPENMP_LIBRARIES})
+if(BUILD_STATIC)
+  set(CMAKE_EXE_LINKER_FLAGS "${OpenFHE_EXE_LINKER_FLAGS} -static")
+  link_libraries(${OpenFHE_STATIC_LIBRARIES})
+else()
+  set(CMAKE_EXE_LINKER_FLAGS ${OpenFHE_EXE_LINKER_FLAGS})
+  link_libraries(${OpenFHE_SHARED_LIBRARIES})
+endif()
+add_executable(ckks_resource_probe ckks_resource_probe.cpp)
+add_executable(tfhe_key_sizes tfhe_key_sizes.cpp)

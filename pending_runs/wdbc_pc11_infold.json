@@ -1,0 +1,136 @@
+{
+ "protocol": "WDBC 569x30, StandardScaler -> PCA(11) -> 16-bit, f=3, 5-fold stratified CV, seeds 0-4",
+ "positive_class": "malignant",
+ "pca_inside_fold (paper protocol)": {
+  "svm_acc_plain": [
+   0.9757,
+   0.0013
+  ],
+  "svm_acc_q16": [
+   0.9754,
+   0.0019
+  ],
+  "svm_agree": [
+   0.9933,
+   0.0056
+  ],
+  "lr_acc_plain": [
+   0.9793,
+   0.0013
+  ],
+  "lr_auc_plain": [
+   0.9953,
+   0.0006
+  ],
+  "lr_acc_q16": [
+   0.9807,
+   0.0016
+  ],
+  "lr_agree": [
+   0.9986,
+   0.0013
+  ],
+  "lr_auc_apsig": [
+   0.9753,
+   0.0046
+  ],
+  "lr_apsig_label_vs_sign": [
+   1.0,
+   0.0
+  ],
+  "lr_brier_sigmoid": [
+   0.0191,
+   0.0007
+  ],
+  "lr_brier_apsig": [
+   0.0205,
+   0.001
+  ],
+  "lr_ece_sigmoid": [
+   0.0294,
+   0.0035
+  ],
+  "lr_ece_apsig": [
+   0.0239,
+   0.0034
+  ],
+  "knn_acc_plain": [
+   0.9663,
+   0.0045
+  ],
+  "knn_acc_q16": [
+   0.967,
+   0.0023
+  ],
+  "x_saturation": [
+   0.0,
+   0.0
+  ]
+ },
+ "pca_on_all_rows (old pc11 file)": {
+  "svm_acc_plain": [
+   0.9736,
+   0.0022
+  ],
+  "svm_acc_q16": [
+   0.9736,
+   0.0029
+  ],
+  "svm_agree": [
+   0.993,
+   0.0046
+  ],
+  "lr_acc_plain": [
+   0.9779,
+   0.0014
+  ],
+  "lr_auc_plain": [
+   0.9953,
+   0.0005
+  ],
+  "lr_acc_q16": [
+   0.9786,
+   0.0013
+  ],
+  "lr_agree": [
+   0.9972,
+   0.0009
+  ],
+  "lr_auc_apsig": [
+   0.9757,
+   0.0045
+  ],
+  "lr_apsig_label_vs_sign": [
+   1.0,
+   0.0
+  ],
+  "lr_brier_sigmoid": [
+   0.0193,
+   0.0009
+  ],
+  "lr_brier_apsig": [
+   0.0226,
+   0.0014
+  ],
+  "lr_ece_sigmoid": [
+   0.0304,
+   0.0012
+  ],
+  "lr_ece_apsig": [
+   0.0237,
+   0.0048
+  ],
+  "knn_acc_plain": [
+   0.9659,
+   0.0038
+  ],
+  "knn_acc_q16": [
+   0.9652,
+   0.0042
+  ],
+  "x_saturation": [
+   0.0,
+   0.0
+  ]
+ }
+}

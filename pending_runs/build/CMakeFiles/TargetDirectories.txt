@@ -1,0 +1,4 @@
+/home/pradeep.b/openfhe-development/FHEMaLe_code_revision/pending_runs/build/CMakeFiles/ckks_resource_probe.dir
+/home/pradeep.b/openfhe-development/FHEMaLe_code_revision/pending_runs/build/CMakeFiles/tfhe_key_sizes.dir
+/home/pradeep.b/openfhe-development/FHEMaLe_code_revision/pending_runs/build/CMakeFiles/edit_cache.dir
+/home/pradeep.b/openfhe-development/FHEMaLe_code_revision/pending_runs/build/CMakeFiles/rebuild_cache.dir
